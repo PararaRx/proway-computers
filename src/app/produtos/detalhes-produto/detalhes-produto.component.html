@@ -1,0 +1,18 @@
+<section class="product__container">
+    <div class="product-image__container">
+        <img class="product__container img" [src]="produto?.imagem" [alt]="produto?.descricao">
+    </div>
+    <div class="product-description__container">
+        <h2 class="product__name">{{ produto?.descricao }}</h2>
+        <h3 class="product__price">{{ produto?.preco | currency: 'BRL' }}</h3>
+        <p>Estoque disponivel: {{ produto?.quantidadeEstoque }} unidades</p>
+        <label>
+            Quantidade:
+            <input type="number" [(ngModel)]="quantidade" min="1" max="{{ produto?.quantidadeEstoque }}">
+            Unidade (s)
+        </label>
+        <p class="product__avaiability">{{ produto?.quantidadeEstoque }} unidades Em estoque</p>
+        <button (click)="adicionarAoCarrinho()">Adicionar no carrinho!</button>
+    </div>
+</section>
+    

@@ -1,0 +1,78 @@
+<h2 class="contact__title">Entre em Contato</h2>
+<section class="contact__container">
+    <form class="contact-form" [formGroup]="formContato">
+
+        <input 
+        type="nome"
+         placeholder="Digite seu nome"
+         formControlName="nome"
+         [class.valid]="formContato.controls['nome'].valid"
+         [class.invalid]="formContato.controls['nome'].invalid && (formContato.controls['nome'].touched ||
+         formContato.controls['nome'].dirty)"
+        >
+        <div *ngIf="formContato.controls['nome'].invalid && formContato.controls['nome'].touched" class="error">
+            <p *ngIf="formContato.controls['nome'].errors?.['required']">O nome é obrigatório.</p>
+            <p *ngIf="formContato.controls['nome'].errors?.['minlength']">O nome deve ter no mínimo 3 caracteres.</p>
+            <p *ngIf="formContato.controls['nome'].errors?.['maxlength']">O nome deve ter no máximo 50 caracteres.</p>
+        </div>
+        <input 
+        type="email" 
+        placeholder="Digite seu email"  
+        formControlName="email"
+        [class.valid]="formContato.controls['email'].valid"
+        [class.invalid]="formContato.controls['email'].invalid && (formContato.controls['email'].touched || formContato.controls['email'].dirty)"
+        >  
+        <div *ngIf="formContato.controls['email'].invalid && formContato.controls['email'].touched" class="error">
+            <p *ngIf="formContato.controls['email'].errors?.['required']">O email é obrigatório.</p>
+            <p *ngIf="formContato.controls['email'].errors?.['email']">Digite um email válido.</p>
+        </div>
+        <input 
+        type="assunto"
+        placeholder="Digite o assunto"
+        formControlName="assunto"
+        [class.valid]="formContato.controls['assunto'].valid"
+        [class.invalid]="formContato.controls['assunto'].invalid && (formContato.controls['assunto'].touched || formContato.controls['assunto'].dirty)"
+        >
+        <div *ngIf="formContato.controls['assunto'].invalid && formContato.controls['assunto'].touched" class="error">
+            <p *ngIf="formContato.controls['assunto'].errors?.['required']">O assunto é obrigatório.</p>
+            <p *ngIf="formContato.controls['assunto'].errors?.['minlength']">O assunto deve ter no mínimo 5 caracteres.</p>
+            <p *ngIf="formContato.controls['assunto'].errors?.['maxlength']">O assunto deve ter no máximo 100 caracteres.</p>
+        </div>
+        <input 
+        type="tel"
+        placeholder="Digite seu telefone" mask="(00) 00000-0000"
+        formControlName="telefone"
+        [class.valid]="formContato.controls['telefone'].valid"
+        [class.invalid]="formContato.controls['telefone'].invalid && (formContato.controls['telefone'].touched || formContato.controls['telefone'].dirty)"
+        >
+        <div *ngIf="formContato.controls['telefone'].invalid && formContato.controls['telefone'].touched" class="error">
+            <p *ngIf="formContato.controls['telefone'].errors?.['required']">O telefone é obrigatório.</p>
+            <p *ngIf="formContato.controls['telefone'].errors?.['pattern']">Digite um telefone válido.</p>
+        </div>
+        <textarea maxlength="200"
+        placeholder="Digite sua mensagem"
+        formControlName="mensagem"
+        [class.valid]="formContato.controls['mensagem'].valid"
+        [class.invalid]="formContato.controls['mensagem'].invalid && (formContato.controls['mensagem'].touched || formContato.controls['mensagem'].dirty)"
+        ></textarea>
+        <div *ngIf="formContato.controls['mensagem'].invalid && formContato.controls['mensagem'].touched" class="error">
+            <p *ngIf="formContato.controls['mensagem'].errors?.['required']">A mensagem é obrigatória.</p>
+            <p *ngIf="formContato.controls['mensagem'].errors?.['minlength']">A mensagem deve ter no mínimo 10 caracteres.</p>
+            <p *ngIf="formContato.controls['mensagem'].errors?.['maxlength']">A mensagem deve ter no máximo 200 caracteres.</p>
+        </div>
+
+
+        <button [disabled]="formContato.invalid" type="submit" (click)="Contato() ">Enviar</button>
+        
+    </form>
+    <address class="contact__address">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3950.619989185053!2d-34.87431162499233!3d-8.038056691988928!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7ab187d739f1c8f%3A0x4a1723921993f55d!2sShopping%20Tacaruna!5e0!3m2!1spt-BR!2sbr!4v1758914516609!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <h3>Shopping Tacaruna </h3>
+        <p>Av. Gov.Agamenon Magalhães, 153 </p>
+        <p>Santo Amaro, Recife</p>
+        <p>CEP: 50110-900</p>
+        <p>Telefone: (11) 1234-5678</p>
+        <p>Email: contato@exemplo.com</p>
+    </address>
+</section>
+
